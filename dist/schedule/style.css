@@ -22,6 +22,12 @@
   --month-now: rgba(255, 92, 138, 0.07);
   --hover: #f6f9ff;
   --stripe: #f5f8fe;
+  /* 済の作業：グレーの網掛け */
+  --done-bg: #eceef3;
+  --done-bg-hover: #e2e5ed;
+  --done-hatch: rgba(104, 114, 142, 0.14);
+  --done-ink: #8a93aa;
+  --done-mark: #8f98ae;
   --backdrop: rgba(24, 34, 80, 0.45);
   --c-green: #0fa37f;  --c-green-2: #58dcae;  --c-green-soft: #e1f7ef;  --c-green-ink: #0b8466;
   --c-blue: #2f6fe4;   --c-blue-2: #48b6f3;   --c-blue-soft: #e5eefd;   --c-blue-ink: #2459c4;
@@ -306,18 +312,25 @@ input[type="file"] { font: inherit; font-size: 13px; color: var(--ink); max-widt
 /* 済チェック・年ごとのメモ */
 button.t-no { border: 0; cursor: pointer; padding: 0; }
 button.t-no:hover { box-shadow: inset 0 0 0 2px var(--k); }
-.t-no.is-done { background: linear-gradient(135deg, var(--k), var(--k2)); color: var(--on-bar); }
+.t-no.is-done { background: var(--done-mark); color: var(--on-bar); }
 .t-no svg { width: 13px; height: 13px; display: block; }
-.row.task.is-done .t-title { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-strong); }
-.row.task.is-done .mk { opacity: 0.4; }
-.row.task.is-done .mk-label { color: var(--muted); }
+/* 済の作業：行ぜんたいをグレーの斜線（網掛け）にして、色を抜く */
+.row.task.is-done .label, .row.task.is-done .track {
+  background-color: var(--done-bg);
+  background-image: repeating-linear-gradient(135deg, var(--done-hatch) 0 2px, transparent 2px 7px);
+}
+.row.task.is-done:hover .label, .row.task.is-done:hover .track { background-color: var(--done-bg-hover); }
+.row.task.is-done .t-title { color: var(--done-ink); text-decoration: line-through; text-decoration-color: var(--done-ink); }
+.row.task.is-done .t-meta { filter: grayscale(1); opacity: 0.8; }
+.row.task.is-done .mk { filter: grayscale(1); opacity: 0.45; box-shadow: none; }
+.row.task.is-done .mk-label { color: var(--done-ink); }
 .done-n { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; padding: 0 8px; border-radius: 999px; background: var(--k-soft); color: var(--k-ink); line-height: 1.8; }
 .d-side { display: grid; gap: 6px; min-width: 150px; }
 .d-status { font-size: 12px; font-weight: 600; color: var(--muted); }
 .d-status.is-done { color: var(--k-ink); }
 .detail h4.h-memo { margin-top: 12px; }
 .d-memo { background: var(--surface); border-radius: 4px 14px 14px 14px; padding: 7px 12px; box-shadow: var(--shadow-soft); }
-.jump.is-done { opacity: 0.6; }
+.jump.is-done { opacity: 0.6; filter: grayscale(1); }
 .done-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 0 7px; border-radius: 999px; margin-right: 6px; background: var(--accent-soft); color: var(--accent-ink); line-height: 1.8; vertical-align: 1px; }
 .late-head { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--danger); }
 .late-more { font-size: 12px; color: var(--muted); margin-top: 4px; }
@@ -329,7 +342,7 @@ button.t-no:hover { box-shadow: inset 0 0 0 2px var(--k); }
 .pdot { position: absolute; top: 50%; width: 16px; height: 16px; margin: -15px 0 0 -8px; border-radius: 50%; background: linear-gradient(135deg, var(--k), var(--k2)); border: 2px solid var(--surface); box-shadow: 0 4px 10px -3px var(--k); }
 .pdot.dead { border-radius: 4px; transform: rotate(45deg); }
 .pdot.rng { margin: -14px 0 0 0; height: 14px; min-width: 12px; border-radius: 999px; border: 0; }
-.pdot.is-done { opacity: 0.4; box-shadow: none; }
+.pdot.is-done { opacity: 0.45; box-shadow: none; filter: grayscale(1); }
 .pdot-label { position: absolute; top: 50%; margin-top: 7px; transform: translateX(-50%); font-size: 10px; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mk-range { min-width: 10px; }
 
