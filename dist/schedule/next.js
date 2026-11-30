@@ -157,7 +157,7 @@
 
   // 年間スケジュールの画面で、その工程を開くためのリンク
   function linkTo(item, base) {
-    return (base || 'schedule/index.html') + '#task=' +
+    return (base || '/schedule/index.html') + '#task=' +
       [item.y, item.pid, item.gid, item.tid].map(encodeURIComponent).join('/');
   }
 

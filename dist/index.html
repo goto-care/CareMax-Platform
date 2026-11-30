@@ -1689,7 +1689,7 @@
         <!-- 年間スケジュール（Kaientai-Y）の次の予定。ログイン後に schedule/next.js で選んで出す -->
         <div id="next-schedule" class="next-schedule-wrap hidden">
             <div class="next-schedule">
-                <a class="ns-main" href="schedule/index.html">
+                <a class="ns-main" href="/schedule/index.html">
                     <i class="fa-regular fa-calendar ns-icon" aria-hidden="true"></i>
                     <span class="ns-when"></span>
                     <span class="ns-title"></span>
@@ -1717,27 +1717,27 @@
     </div>
 
     <div id="apps-grid" class="apps-grid hidden">
-        <a href="supply/index.html" class="app-card">
+        <a href="/supply/index.html" class="app-card">
             <div class="app-icon supply">
-                <img src="supply/supply-icon.svg" alt="" width="72" height="72">
+                <img src="/supply/supply-icon.svg" alt="" width="72" height="72">
                 <span id="supply-badge" class="notification-badge hidden">0</span>
             </div>
             <h2 class="app-title">備品管理</h2>
             <p class="app-desc">オフィス備品の発注依頼と在庫管理を効率的に行えます。</p>
         </a>
 
-        <a href="jijogu/index.html" class="app-card">
+        <a href="/jijogu/index.html" class="app-card">
             <div class="app-icon jijogu">
-                <img src="jijogu/jijogu-icon.svg" alt="" width="72" height="72">
+                <img src="/jijogu/jijogu-icon.svg" alt="" width="72" height="72">
                 <span id="jijogu-badge" class="notification-badge hidden">0</span>
             </div>
             <h2 class="app-title">自助具管理</h2>
             <p class="app-desc">貸出機器のトラッキングと返却管理を一元化します。</p>
         </a>
 
-        <a href="exhibit/index.html" class="app-card">
+        <a href="/exhibit/index.html" class="app-card">
             <div class="app-icon exhibit">
-                <img src="exhibit/exhibit-icon.svg" alt="" width="72" height="72">
+                <img src="/exhibit/exhibit-icon.svg" alt="" width="72" height="72">
                 <span id="exhibit-badge" class="notification-badge hidden">0</span>
             </div>
             <h2 class="app-title">展示会備品</h2>
@@ -1842,9 +1842,9 @@
             <p class="app-desc">請求書作成、管理アプリ。</p>
         </a>
 
-        <a href="schedule/index.html" class="app-card">
+        <a href="/schedule/index.html" class="app-card">
             <div class="app-icon kaientai-y">
-                <img src="schedule/schedule-icon.svg" alt="" width="72" height="72">
+                <img src="/schedule/schedule-icon.svg" alt="" width="72" height="72">
             </div>
             <h2 class="app-title">Kaientai-Y</h2>
             <p class="app-desc">年間スケジュール。毎年の仕事の流れと、その年の進み具合を管理します。</p>
@@ -1997,7 +1997,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-    <script src="schedule/next.js?v=20261125-2"></script>
+    <script src="/schedule/next.js?v=20261130"></script>
 
     <script>
         // Firebase Configuration
@@ -2214,7 +2214,7 @@
             });
             const all = document.createElement('a');
             all.className = 'nm-all';
-            all.href = 'schedule/index.html';
+            all.href = '/schedule/index.html';
             all.textContent = '年間スケジュールを開く';
             menu.appendChild(all);
 
