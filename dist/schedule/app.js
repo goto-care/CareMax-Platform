@@ -523,7 +523,7 @@
           var no = canCheck
             ? '<button type="button" class="t-no' + (done ? ' is-done' : '') + '" data-act="toggle-done" aria-pressed="' + done + '" aria-label="' + esc(t.title) + (done ? ' の「済」を取り消す' : ' を「済」にする') + '" title="' + (done ? '済（押すと取り消し）' : '押すと「済」にします') + '">' + (done ? CHECK : (ti + 1)) + '</button>'
             : '<span class="t-no' + (done ? ' is-done' : '') + '">' + (done ? CHECK : (ti + 1)) + '</span>';
-          html += '<div class="row task' + kc + (ti % 2 ? ' alt' : '') + (topen ? ' is-open' : '') + (done ? ' is-done' : '') + '"' + ids + '>' +
+          html += '<div class="row task' + kc + (topen ? ' is-open' : '') + (done ? ' is-done' : '') + '"' + ids + '>' +
             '<div class="label">' + no + '<button type="button" class="rowbtn" aria-expanded="' + topen + '" aria-controls="' + did + '">' +
             '<span class="t-main"><span class="t-title">' + esc(t.title) + '</span>' +
             '<span class="t-meta">' + meta + '</span></span></button><span class="t-open">' + CHEV + '</span></div>' +

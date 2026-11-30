@@ -11,6 +11,7 @@
   --line-strong: #cdd8ea;
   --ink: #1c2442;
   --muted: #7783a3;
+  --muted-strong: #555f80;
   --accent: #4f7df0;
   --accent-ink: #3a5fd6;
   --accent-soft: #e8effe;
@@ -180,10 +181,16 @@ button { font: inherit; color: inherit; }
 .months small { display: block; font-size: 10px; font-weight: 400; }
 
 /* level 1 */
-.row.l1 { cursor: pointer; }
+/* 親の行どうしが同じ色で続いても分かれて見えるように、上に白い太めのすき間を入れる */
+.row.l1 { cursor: pointer; border-top: 5px solid var(--surface); }
 .row.l1 .label { padding-block: 16px; }
 .row.l1 .track { min-height: 70px; }
-.row.l1:hover .label, .row.l1:hover .track { background-color: var(--hover); }
+/* スケジュール名の行（親）は淡い色。開いた中の作業の行（子）は白のままにして、色で分ける */
+.row.l1 .label, .row.l1 .track { background-color: var(--k-soft); }
+.row.l1:hover .label, .row.l1:hover .track { background-color: color-mix(in srgb, var(--k) 9%, var(--k-soft)); }
+/* 色の付いた親の行の上でも読めるように：小さい字は少し濃く、札（毎年・済）は白に */
+.row.l1 .l1-sub { color: var(--muted-strong); }
+.row.l1 .rtag, .row.l1 .done-n { background: var(--surface); }
 .row.l1 .rowbtn { align-items: center; }
 .chev {
   width: 38px; height: 38px; border-radius: 50%; flex: none; display: grid; place-items: center;
@@ -219,7 +226,6 @@ button { font: inherit; color: inherit; }
 
 .row.task { cursor: pointer; }
 .row.task .label { padding-left: 34px; align-items: flex-start; }
-.row.task.alt .label, .row.task.alt .track { background-color: var(--stripe); background-color: color-mix(in srgb, var(--k-soft) 45%, var(--surface)); }
 .row.task:hover .label, .row.task:hover .track { background-color: var(--hover); background-color: color-mix(in srgb, var(--k-soft) 85%, var(--surface)); }
 .t-no {
   flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
